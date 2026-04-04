@@ -6,6 +6,9 @@ TASK-XXX
 ## Title
 Short task title
 
+## Status
+Not started / In progress / Blocked / Done
+
 ## Goal
 What this task should accomplish
 
@@ -26,10 +29,17 @@ What must not be done in this task
 ## Implementation notes
 - Important constraints
 - Relevant architectural decisions
+- Assumptions
 
 ## Test plan
 - [ ] Unit test A
 - [ ] Unit test B
+
+## Changed files
+- None yet
+
+## Blockers
+- None
 
 ## Completion notes
 Fill this in after implementation.

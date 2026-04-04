@@ -1,13 +1,17 @@
 # Sudoku App Project Outline
 
 ## Goal
-Build a fast, polished Sudoku mobile app in Flutter with no ads, focused on responsive gameplay and core standard Sudoku features.
+Build a fast, polished Sudoku mobile app in Flutter with no ads, focused on responsive gameplay and standard Sudoku functionality.
 
 ## Platform target
 - Primary: Android
 - Secondary later: iOS
 
+## Product direction
+This app is intended to replace a typical ad-heavy Sudoku phone app with a clean, responsive local-first experience.
+
 ## Core feature set
+
 ### Must-have
 - New game
 - Difficulty selection
@@ -33,6 +37,14 @@ Build a fast, polished Sudoku mobile app in Flutter with no ads, focused on resp
 - Daily challenge
 - Optional score system
 
+## Out of scope for now
+- Online accounts
+- Cloud sync
+- Multiplayer
+- In-app puzzle generation
+- Monetization
+- Ads
+
 ## Architectural principles
 - Flutter + Dart
 - Separation of:
@@ -40,19 +52,22 @@ Build a fast, polished Sudoku mobile app in Flutter with no ads, focused on resp
   - data/repositories
   - state/controllers
   - presentation/widgets
-- Core Sudoku logic should be testable without Flutter UI
-- Persistence should be local-first
-- Avoid premature backend design
+- Core Sudoku logic should be testable without Flutter UI.
+- Persistence should be local-first.
+- Avoid premature backend design.
+- Keep the architecture simple and maintainable.
 
 ## Folder strategy
 - `lib/domain`: pure game entities and logic
 - `lib/data`: loading/saving and repositories
 - `lib/features`: user-facing screens and controllers
 - `lib/core`: shared constants/services/utilities
-- `test/`: unit and integration-style tests for logic/controllers
+- `lib/app`: app shell, routing, theming
+- `test/`: unit and feature tests
 - `assets/puzzles`: bundled puzzle sets
 
 ## Data model overview
+
 ### Puzzle
 - id
 - difficulty
@@ -134,9 +149,34 @@ Build a fast, polished Sudoku mobile app in Flutter with no ads, focused on resp
 - stats page
 - optional score/hints
 
-## Out of scope for now
-- online accounts
-- cloud sync
-- multiplayer
-- puzzle generation in-app
-- monetization/ads
+## Initial recommended dependencies
+Keep this minimal at the start.
+
+Likely early dependency:
+- `flutter_riverpod`
+
+Add persistence later only when needed:
+- `shared_preferences` or another local storage option
+
+## Suggested implementation order
+1. Bootstrap app shell and routing
+2. Add folder structure
+3. Add domain entities
+4. Add core rule logic and tests
+5. Add playable board UI
+6. Add puzzle loading
+7. Add persistence
+8. Add polish
+
+## Success criteria for MVP
+A user can:
+- open the app
+- choose a difficulty
+- play a Sudoku puzzle
+- use pencil mode
+- erase
+- undo
+- see timer and mistakes
+- lose on mistake cap
+- win on completion
+- close and reopen the app and resume progress
