@@ -1,8 +1,8 @@
 # TASK.md
 
 ## Project status
-Current milestone: Milestone 1 — App bootstrap  
-Current active task: TASK-001 — Create app shell and base structure  
+Current milestone: Milestone 2 — Domain entities  
+Current active task: TASK-002 — Add domain entities  
 Overall status: In progress
 
 ---
@@ -19,7 +19,7 @@ Overall status: In progress
 ---
 
 ## Milestones overview
-- [ ] Milestone 1 — App bootstrap
+- [x] Milestone 1 — App bootstrap
 - [ ] Milestone 2 — Domain entities
 - [ ] Milestone 3 — Core game rules
 - [ ] Milestone 4 — Playable board UI
@@ -32,7 +32,7 @@ Overall status: In progress
 ## Active tasks
 
 ### TASK-001 — Create app shell and base structure
-Status: In progress
+Status: Completed
 
 #### Goal
 Create the initial Flutter application structure with routing, placeholder pages, and basic state management setup.
@@ -55,13 +55,13 @@ Create the initial Flutter application structure with routing, placeholder pages
 
 #### Subtasks
 - [x] Create app-level folder structure
-- [ ] Add `main.dart` app bootstrap
-- [ ] Add `app.dart`
-- [ ] Add routing
-- [ ] Add home page placeholder
-- [ ] Add game page placeholder
-- [ ] Add initial state management setup
-- [ ] Verify app runs
+- [x] Add `main.dart` app bootstrap
+- [x] Add `app.dart`
+- [x] Add routing
+- [x] Add home page placeholder
+- [x] Add game page placeholder
+- [x] Add initial state management setup
+- [x] Verify app runs
 
 #### Files expected
 - `lib/main.dart`
@@ -71,9 +71,9 @@ Create the initial Flutter application structure with routing, placeholder pages
 - `lib/features/game/presentation/game_page.dart`
 
 #### Acceptance criteria
-- [ ] App launches successfully
-- [ ] Home page loads
-- [ ] Navigation to game page works
+- [x] App launches successfully
+- [x] Home page loads
+- [x] Navigation to game page works
 - [x] Folder structure matches project outline
 
 #### Implementation notes
@@ -81,11 +81,17 @@ Create the initial Flutter application structure with routing, placeholder pages
 - Use minimal dependencies.
 - Do not implement Sudoku logic yet.
 - This slice adds tracked placeholder files so empty directories are preserved in version control.
-- App shell, routing, and placeholder screens remain pending.
+- `lib/main.dart` now provides a minimal bootstrap entrypoint and removes the generated counter sample.
+- `lib/app/app.dart` now owns the app shell while `lib/main.dart` remains a thin entrypoint.
+- Added `lib/app/router.dart` for named-route navigation between the home and game placeholders.
+- Added `lib/app/app_state.dart` as the initial shared state setup using `ChangeNotifier`.
+- Added placeholder home and game pages wired to shared state with difficulty selection.
+- Verified the bootstrap flow with `flutter analyze`, `flutter test`, `flutter build windows`, and `flutter build apk --debug`.
+- Repaired a broken local Android SDK CMake layout so the Android debug build could complete successfully.
 
 #### Test plan
-- [ ] App launches without build errors
-- [ ] Basic navigation works
+- [x] App launches without build errors
+- [x] Basic navigation works
 
 #### Changed files
 - `.codex/TASK.md`
@@ -96,6 +102,15 @@ Create the initial Flutter application structure with routing, placeholder pages
 - `lib/domain/.gitkeep`
 - `lib/features/game/presentation/.gitkeep`
 - `lib/features/home/presentation/.gitkeep`
+- `lib/app/app.dart`
+- `lib/app/app_state.dart`
+- `lib/app/router.dart`
+- `lib/core/game_difficulty.dart`
+- `lib/features/game/presentation/game_page.dart`
+- `lib/features/home/presentation/home_page.dart`
+- `lib/main.dart`
+- `test/app/app_state_test.dart`
+- `test/widget_test.dart`
 
 #### Blockers
 - None
@@ -203,7 +218,7 @@ Improve visuals and quality-of-life behavior.
 
 ## Completed tasks
 
-_None yet._
+- TASK-001 — Create app shell and base structure
 
 ---
 
@@ -217,6 +232,10 @@ _None yet._
   - `PROJECT_OUTLINE.md`
   - `TASK.md`
 - Added the base directory layout under `lib/` plus `assets/puzzles/`.
+- Replaced the generated Flutter counter sample with a minimal bootstrap entrypoint and matching smoke test.
+- Moved the app widget into `lib/app/app.dart` and kept `main.dart` as a thin bootstrap entrypoint.
+- Completed TASK-001 with routing, placeholder home/game screens, initial shared app state, and passing launch/navigation verification.
+- Repaired the local Android SDK CMake layout from the existing backup install so `flutter build apk --debug` could succeed.
 
 ---
 
@@ -226,4 +245,4 @@ _None yet._
 ---
 
 ## Next recommended task
-TASK-001 — Add `main.dart` app bootstrap
+TASK-002 — Add domain entities
