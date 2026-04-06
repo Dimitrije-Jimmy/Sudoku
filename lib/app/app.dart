@@ -32,7 +32,7 @@ class _SudokuAppState extends State<SudokuApp> {
       title: 'Sudoku',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2E5E4E)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2D63A8)),
         useMaterial3: true,
       ),
       initialRoute: AppRouter.homeRoute,

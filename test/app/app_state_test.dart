@@ -10,5 +10,8 @@ void main() {
 
     expect(appState.selectedDifficulty, GameDifficulty.hard);
     expect(appState.selectedDifficultyLabel, 'Hard');
+    expect(appState.currentGameSession, isNotNull);
+    expect(appState.currentGameSession!.difficulty, GameDifficulty.hard);
+    expect(appState.hasInProgressGame, isTrue);
   });
 }

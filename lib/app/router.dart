@@ -17,7 +17,9 @@ class AppRouter {
       case gameRoute:
         return MaterialPageRoute<void>(
           settings: const RouteSettings(name: gameRoute),
-          builder: (_) => GamePage(appState: _appState),
+          builder: (_) => GamePage(
+            controller: _appState.currentGameSession,
+          ),
         );
       case homeRoute:
       default:
@@ -27,6 +29,7 @@ class AppRouter {
             appState: _appState,
             onStartGame: (difficulty) =>
                 _handleStartGame(context, difficulty),
+            onContinueGame: () => _handleContinueGame(context),
           ),
         );
     }
@@ -34,6 +37,14 @@ class AppRouter {
 
   void _handleStartGame(BuildContext context, GameDifficulty difficulty) {
     _appState.startGame(difficulty);
+    Navigator.of(context).pushNamed(gameRoute);
+  }
+
+  void _handleContinueGame(BuildContext context) {
+    if (_appState.currentGameSession == null) {
+      return;
+    }
+
     Navigator.of(context).pushNamed(gameRoute);
   }
 }
